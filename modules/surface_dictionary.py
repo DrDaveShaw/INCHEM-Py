@@ -3797,13 +3797,13 @@ def H2O2_deposition():
 
 def breath_emissions(volume):
     breath_rates = [
-    #
-    #Breath
-    ['EMISSIONBREATHACETONE','(2.534e+07/1.71e8*volume*adults)+(4.781e+6/1.71e8*volume*children)'],
-    ['EMISSIONBREATHETHANOL','(1.988e7/1.71e8*volume*adults)+(3.009e6/1.71e8*volume*children)'],
-    ['EMISSIONBREATHMETHANOL','(8.512e6/1.71e8*volume*adults)+(3.108e6/1.71e8*volume*children)'],
-    ['EMISSIONBREATHISOPROPANOL','(3.862e6/1.71e8*volume*adults)+(6.593e5/1.71e8*volume*children)'],
-    ['EMISSIONBREATHISOPRENE','(5.412e6/1.71e8*volume*adults)+(5.953e5/1.71e8*volume*children)'],
+    # The per-person rates are concentrations per second in a 171 m3 room.
+    # Scale by reference volume / room volume (both in cm3).
+    ['EMISSIONBREATHACETONE','(2.534e+07*adults+4.781e+6*children)*(1.71e8/volume)'],
+    ['EMISSIONBREATHETHANOL','(1.988e7*adults+3.009e6*children)*(1.71e8/volume)'],
+    ['EMISSIONBREATHMETHANOL','(8.512e6*adults+3.108e6*children)*(1.71e8/volume)'],
+    ['EMISSIONBREATHISOPROPANOL','(3.862e6*adults+6.593e5*children)*(1.71e8/volume)'],
+    ['EMISSIONBREATHISOPRENE','(5.412e6*adults+5.953e5*children)*(1.71e8/volume)'],
     ]
 
     breath_reactions = [
