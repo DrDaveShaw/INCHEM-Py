@@ -128,12 +128,29 @@ from initial_dictionaries import initial_conditions, master_calc, \
     construct_jacobian, INCHEM_species_calc
 import pandas
 from packaging import version
+from surface_dictionary import breath_emissions
  
 class TestInitial(unittest.TestCase):
     
     @unittest.skipIf(version.parse(pandas.__version__) < version.parse('1.1.0'),
                      "Test requires pandas > v1.1.0, this does not impact\
                          INCHEM-Py function.")    
+    def test_breath_emissions_scale_with_volume(self):
+        def rates(volume, adults, children):
+            expressions, _ = breath_emissions(volume)
+            values = {'volume': volume, 'adults': adults, 'children': children}
+            _, values = initial_conditions("test_files/initial_test.txt", 10, [],
+                                           expressions, values, False, False, 0, None)
+            return {name: values[name] for name, _ in expressions}
+
+        for adults, children in [(1, 0), (0, 1)]:
+            reference = rates(1.71e8, adults, children)
+            larger = rates(3.42e8, adults, children)
+            self.assertEqual(len(reference), 5)
+            for name, rate in reference.items():
+                with self.subTest(name=name, adults=adults, children=children):
+                    self.assertAlmostEqual(larger[name], rate / 2)
+
     def test_initial_conditions_infile(self):
                          
         filename = "test_files/initial_test.txt"
